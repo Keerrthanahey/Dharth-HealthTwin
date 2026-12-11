@@ -57,14 +57,17 @@ The current version is a development/demo application built with Node.js and bro
 
 ## Application Preview
 
-The interface is organised around four main areas:
+The refreshed interface uses a dark navigation rail, a light clinical dashboard, teal accents, responsive layouts, and compact data visualisations. It is organised around five areas:
 
 | Area | Purpose |
 | --- | --- |
-| Overview | Quick summary of records and vital entries |
-| Medical records | Add and organise medical record notes |
-| Vitals tracking | Record health measurements |
-| Health timeline | Review recent activity chronologically |
+| Overview | Quick summary of records, vital entries, and latest activity |
+| Health records | Add and organise medical record notes |
+| Vitals & trends | Log measurements and view a simple trend plot when enough entries exist |
+| Health timeline | Review records and measurements chronologically |
+| Health insights | Product direction and an explanation of planned AI-assisted summaries |
+
+The dashboard includes working record/vital forms, delete actions, a JSON backup export, responsive mobile navigation, and a recent activity view. The trend plot is a lightweight visualisation of logged numeric values; it is not a clinical reference range or medical interpretation.
 
 ## Technology Stack
 
