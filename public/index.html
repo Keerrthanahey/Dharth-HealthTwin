@@ -1,67 +1,95 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07111f"><meta name="description" content="Dharth HealthTwin — a personal health workspace for your records, vitals and health history.">
-  <title>Dharth HealthTwin — Your health, in context</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07090d">
+<meta name="description" content="Dharth HealthTwin — a connected clinical context workspace.">
+<title>Dharth HealthTwin — Every patient, in context</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#overview"><span class="brand-symbol"><span></span><span></span><span></span></span><span>dharth<span class="brand-light">health</span></span></a>
-    <div class="workspace-label">WORKSPACE</div>
-    <nav class="side-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#overview" data-section="overview"><span class="nav-icon">◫</span>Overview</a>
-      <a class="nav-link" href="#records" data-section="records"><span class="nav-icon">▤</span>Health records</a>
-      <a class="nav-link" href="#vitals" data-section="vitals"><span class="nav-icon">⌁</span>Vitals & trends</a>
-      <a class="nav-link" href="#timeline" data-section="timeline"><span class="nav-icon">◷</span>Health timeline</a>
-      <a class="nav-link" href="#insights" data-section="insights"><span class="nav-icon">✧</span>Health insights</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="privacy-card"><span class="privacy-icon">⌑</span><div><b>Your data, your space</b><small>Saved to this app's local data store</small></div></div>
-      <div class="profile-row"><div class="avatar">D</div><div><b>My health space</b><small>Personal workspace</small></div><span class="profile-more">···</span></div>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="grain"></div>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Dharth HealthTwin home"><span class="brand-mark"><i></i><i></i><i></i></span><span>dharth <em>healthtwin</em></span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-view="home">The signal</button>
+    <button class="nav-item" data-view="context">Patient context</button>
+    <button class="nav-item" data-view="history">The history</button>
+    <button class="nav-item" data-view="board">The board</button>
+  </nav>
+  <div class="top-right"><span class="live-status"><i></i> SYSTEM ONLINE</span><button class="workspace-btn" data-view="workspace">Open workspace <span>↗</span></button><button class="mobile-nav-toggle" id="mobileNav" aria-label="Open navigation">☰</button></div>
+</header>
+<main>
+<section class="view active" id="view-home" data-page="home">
+  <div class="hero section-wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A CONNECTED VIEW OF CARE <span class="eyebrow-index">01 / 04</span></div>
+      <h1>Every patient,<br><em>watched between</em><br>visits.</h1>
+      <p class="hero-lede">The moments between appointments matter. Dharth brings the clinical story together — so the next decision starts with context, not a blank page.</p>
+      <div class="hero-actions"><button class="primary-btn" data-view="workspace">Explore the workspace <span>↗</span></button><button class="quiet-btn" data-view="context">See how it works <span>↓</span></button></div>
+      <div class="hero-foot"><span class="tiny-dot"></span> BUILT AROUND THE WHOLE PATIENT <span class="foot-rule"></span><span>CLINICAL CONTEXT / CONTINUITY / CLARITY</span></div>
     </div>
-  </aside>
-  <main class="main-content">
-    <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Toggle navigation">☰</button><div class="breadcrumb">MY WORKSPACE <span>/</span> <b>OVERVIEW</b></div><div class="top-actions"><span class="secure-label"><i></i> Private workspace</span><button class="icon-button" id="exportBtn" title="Export backup" aria-label="Export backup">⇩</button><button class="avatar top-avatar" aria-label="Profile">D</button></div></header>
-    <section class="welcome-row" id="overview">
-      <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL HEALTH SPACE</div><h1>Your health, <em>in context.</em></h1><p class="welcome-copy">A clearer picture of your health starts with bringing everything together.</p></div>
-      <div class="welcome-date"><span class="date-orb">✳</span><div><b id="today">Today</b><small>Your health workspace</small></div></div>
-    </section>
-    <section class="quick-stats" aria-label="Health overview">
-      <article class="metric-card"><div class="metric-top"><span class="metric-icon blue-icon">▤</span><span class="metric-label">HEALTH RECORDS</span><span class="metric-trend">↗</span></div><div class="metric-number" id="recordCount">0</div><div class="metric-foot">Reports, prescriptions & notes</div></article>
-      <article class="metric-card"><div class="metric-top"><span class="metric-icon mint-icon">⌁</span><span class="metric-label">VITAL ENTRIES</span><span class="metric-trend">↗</span></div><div class="metric-number" id="vitalCount">0</div><div class="metric-foot">Measurements in your history</div></article>
-      <article class="metric-card"><div class="metric-top"><span class="metric-icon violet-icon">◷</span><span class="metric-label">LATEST ACTIVITY</span><span class="metric-trend">•</span></div><div class="metric-number metric-date" id="latestUpdate">—</div><div class="metric-foot">Most recent saved entry</div></article>
-      <article class="metric-card accent-card"><div class="metric-top"><span class="metric-icon aqua-icon">✧</span><span class="metric-label">YOUR HEALTH JOURNEY</span></div><div class="accent-copy">Every detail<br>helps tell the story.</div><a href="#timeline" class="text-link">View your timeline <span>→</span></a></article>
-    </section>
-    <section class="content-grid">
-      <article class="surface vitals-surface" id="vitals">
-        <div class="surface-heading"><div><div class="section-kicker">YOUR WELLBEING</div><h2>Vitals & measurements</h2><p>Keep track of the numbers that matter to you.</p></div><button class="button button-primary" id="openVital">＋ Log a vital</button></div>
-        <div class="vital-overview"><div class="vital-feature"><div class="vital-feature-top"><span class="metric-icon mint-icon">♡</span><span class="soft-tag">LATEST ENTRY</span></div><div class="vital-feature-value" id="latestVitalValue">—</div><div class="vital-feature-name" id="latestVitalName">No measurements yet</div><div class="vital-feature-date" id="latestVitalDate">Add your first vital to get started</div></div>
-          <div class="vital-chart-wrap"><div class="chart-head"><div><b>Measurement history</b><small>Recent entries across all vital types</small></div><span class="chart-legend"><i></i> Logged</span></div><div class="chart-empty" id="chartEmpty"><span class="chart-empty-icon">⌁</span><b>Your trends will appear here</b><small>Log a few measurements to build your history.</small></div><svg id="vitalChart" class="vital-chart" viewBox="0 0 520 150" role="img" aria-label="Recent vital measurements chart" hidden><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#54d8c0" stop-opacity=".24"/><stop offset="1" stop-color="#54d8c0" stop-opacity="0"/></linearGradient></defs><path id="chartArea" fill="url(#areaFill)"></path><path id="chartLine" fill="none" stroke="#36bfa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><g id="chartDots"></g></svg><div class="chart-labels"><span>OLDER</span><span>RECENT</span></div></div>
-        </div>
-        <div class="recent-vitals"><div class="subsection-heading"><b>Recent measurements</b><a href="#vitals" id="viewVitals">View all <span>→</span></a></div><div id="vitalList" class="entry-list empty-state">No measurements yet. Your entries will show up here.</div></div>
-      </article>
-      <article class="surface records-surface" id="records">
-        <div class="surface-heading"><div><div class="section-kicker">YOUR HEALTH LIBRARY</div><h2>Medical records</h2><p>One organised place for your health history.</p></div><button class="button button-outline" id="openRecord">＋ Add record</button></div>
-        <div class="record-intro"><div class="record-art"><span class="paper paper-back"></span><span class="paper paper-front"><i></i><i></i><i></i><i></i><b>+</b></span></div><div><b>Your records, together.</b><small>Keep track of reports, prescriptions, consultations and more.</small></div></div>
-        <div class="subsection-heading"><b>Recently added</b><span class="count-chip" id="recordMiniCount">0 records</span></div><div id="recordList" class="entry-list empty-state">No records added yet. Add a report or a visit note.</div>
-      </article>
-    </section>
-    <section class="bottom-grid">
-      <article class="surface timeline-surface" id="timeline"><div class="surface-heading"><div><div class="section-kicker">THE BIGGER PICTURE</div><h2>Your health timeline</h2><p>See your health journey in chronological order.</p></div><span class="soft-tag">RECENT ACTIVITY</span></div><div id="timelineList" class="timeline empty-state">Your timeline will take shape as you add records and measurements.</div></article>
-      <article class="surface insights-surface" id="insights"><div class="insight-orb">✧</div><div class="section-kicker">A MORE CONNECTED VIEW</div><h2>Make sense of<br>your health data.</h2><p>Your records and measurements are the foundation for a more complete picture of your health.</p><div class="insight-note"><span>ⓘ</span><span>Health insights and AI-assisted summaries are planned for a future version. This demo does not generate medical advice.</span></div><a class="text-link" href="#records">Organise your records <span>→</span></a></article>
-    </section>
-    <footer><span>DHARTH HEALTH<span class="footer-accent">TWIN</span></span><span>Personal health organiser <i>·</i> Demo application, not a medical device.</span></footer>
-  </main>
-</div>
-<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="section-kicker">UPDATE YOUR HEALTH SPACE</div><h2 id="modalTitle">Log a vital</h2></div><button class="modal-close" id="closeModal" aria-label="Close">×</button></div>
-<form id="vitalForm" class="modal-form"><label>Measurement<select name="type"><option>Blood pressure</option><option>Heart rate</option><option>Temperature</option><option>Weight</option><option>SpO2</option></select></label><div class="form-two"><label>Value<input name="value" type="number" step="any" placeholder="e.g. 72" required></label><label>Unit<input name="unit" id="unit" value="bpm" required></label></div><label>Date<input name="date" type="date" required></label><div class="modal-actions"><button type="button" class="button button-outline" id="cancelModal">Cancel</button><button class="button button-primary">Save measurement</button></div></form>
-<form id="recordForm" class="modal-form" hidden><label>Record title<input name="title" placeholder="e.g. Blood test report" required></label><div class="form-two"><label>Record type<select name="type"><option>Lab report</option><option>Prescription</option><option>Consultation</option><option>Imaging</option><option>Discharge summary</option><option>Other</option></select></label><label>Date<input name="date" type="date" required></label></div><label>Doctor / facility<input name="doctor" placeholder="Optional"></label><label>Notes<textarea name="notes" rows="3" placeholder="Short description or important details"></textarea></label><div class="modal-actions"><button type="button" class="button button-outline" id="cancelRecord">Cancel</button><button class="button button-primary">Save record</button></div></form>
-</section></div>
-<div id="toast" role="status" aria-live="polite"></div>
+    <div class="hero-visual">
+      <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+      <div class="signal-line signal-line-a"></div><div class="signal-line signal-line-b"></div>
+      <div class="visual-label label-top"><span>LIVE PATIENT CONTEXT</span><b>01 — 04</b></div>
+      <div class="patient-window">
+        <div class="window-top"><span class="window-dot"></span><span class="window-title">PATIENT OVERVIEW / DEMO</span><span class="window-menu">···</span></div>
+        <div class="window-patient"><div class="patient-avatar">AR</div><div><b>Alex Rivera</b><small>Patient profile · Sample data</small></div><span class="patient-status">ACTIVE</span></div>
+        <div class="window-divider"></div>
+        <div class="window-metrics"><div><small>RECORDS</small><b>12</b><span>Across 4 categories</span></div><div><small>OBSERVATIONS</small><b>08</b><span>Latest entries</span></div><div><small>LAST REVIEW</small><b>06.12</b><span>Clinical note</span></div></div>
+        <div class="window-divider"></div>
+        <div class="window-section-title"><span>RECENT CLINICAL THREAD</span><span>VIEW ALL ↗</span></div>
+        <div class="mini-thread"><i class="thread-node"></i><div><b>Follow-up consultation</b><small>Clinical note · 06 Dec 2026</small></div><span class="thread-tag">NOTE</span></div>
+        <div class="mini-thread"><i class="thread-node muted"></i><div><b>Laboratory results added</b><small>Blood panel · 29 Nov 2026</small></div><span class="thread-tag">LAB</span></div>
+        <div class="window-bottom"><span>CONTEXT IS CONTINUOUS</span><span class="window-wave">⌁ ⌁ ⌁</span></div>
+      </div>
+      <div class="floating-note note-left"><span class="note-symbol">✳</span><div><small>CONNECTED HISTORY</small><b>One patient. One story.</b></div></div>
+      <div class="floating-note note-right"><span class="pulse-ring"></span><div><small>CLINICAL SIGNAL</small><b>Context preserved</b></div></div>
+      <div class="visual-caption">A DIFFERENT WAY TO SEE THE WHOLE PICTURE <span>FIG. 01</span></div>
+    </div>
+  </div>
+  <div class="ticker"><div>THE STORY BETWEEN VISITS <span>✳</span> THE WHOLE PERSON, ACROSS VISITS <span>✳</span> PATTERNS THAT CONNECT <span>✳</span> THE STORY BETWEEN VISITS <span>✳</span></div></div>
+  <div class="intro-grid section-wrap"><div class="section-index">01 — THE GAP</div><div><h2>Care doesn't happen<br>in a <em>single moment.</em></h2></div><div class="intro-copy"><p>Information arrives from different places, at different times. A report here. A prescription there. A symptom mentioned weeks later.</p><p>When those details stay disconnected, the bigger picture gets harder to see.</p></div></div>
+  <div class="feature-grid section-wrap">
+    <article class="feature-card"><span class="feature-number">01</span><div class="feature-icon">⌘</div><h3>Bring the pieces together.</h3><p>Keep reports, observations, prescriptions and clinical notes in one organised patient view.</p><span class="feature-line"></span><small>CONNECTED RECORDS</small></article>
+    <article class="feature-card"><span class="feature-number">02</span><div class="feature-icon">⌁</div><h3>Keep the thread intact.</h3><p>Follow the sequence of events and understand what changed, and when.</p><span class="feature-line"></span><small>LONGITUDINAL HISTORY</small></article>
+    <article class="feature-card"><span class="feature-number">03</span><div class="feature-icon">✳</div><h3>Make room for context.</h3><p>Bring the details around a visit into view before the next conversation begins.</p><span class="feature-line"></span><small>CLINICAL CONTEXT</small></article>
+  </div>
+</section>
+<section class="view" id="view-context" data-page="context">
+  <div class="page-hero section-wrap"><div class="eyebrow"><span class="eyebrow-line"></span> THE WHOLE PERSON, ACROSS VISITS <span class="eyebrow-index">02 / 04</span></div><h1>Who are <em>you?</em></h1><p class="page-lede">A patient is more than a collection of appointments. Start with the person, then bring the clinical details into focus.</p></div>
+  <div class="context-layout section-wrap"><div class="context-rail"><span class="rail-label">A PATIENT IS</span><div class="context-choice active"><i>01</i><b>A person with a story</b><span>↗</span></div><div class="context-choice"><i>02</i><b>A history that evolves</b><span>↗</span></div><div class="context-choice"><i>03</i><b>More than a diagnosis</b><span>↗</span></div><div class="context-choice"><i>04</i><b>A life between visits</b><span>↗</span></div></div>
+  <div class="context-panel"><div class="panel-top"><span>THE PATIENT LENS / 01</span><span class="panel-live"><i></i> IN FOCUS</span></div><div class="context-quote">“The whole story<br>is rarely in <em>one place.</em>”</div><p>Clinical information gains meaning when it is seen alongside the person it belongs to. HealthTwin is designed to preserve that relationship — from the first record to the latest follow-up.</p><div class="context-bottom"><div><b>PERSON</b><small>Identity & profile</small></div><div><b>HISTORY</b><small>Events over time</small></div><div><b>CONTEXT</b><small>Details connected</small></div></div></div></div>
+  <div class="manifesto section-wrap"><div class="manifesto-no">02 / A DIFFERENT STARTING POINT</div><h2>One patient, <em>one life,</em><br>every specialty.</h2><p>Not another disconnected snapshot. A workspace that gives every piece of information a place in the larger story.</p></div>
+</section>
+<section class="view" id="view-history" data-page="history">
+  <div class="page-hero section-wrap"><div class="eyebrow"><span class="eyebrow-line"></span> THE LONGITUDINAL VIEW <span class="eyebrow-index">03 / 04</span></div><h1>The history, <em>all here.</em></h1><p class="page-lede">A timeline that keeps the sequence visible. Records, observations and notes — brought into one clinical thread.</p></div>
+  <div class="history-showcase section-wrap"><div class="history-stats"><div><small>RECORD TYPES</small><b>04</b><span>Organised categories</span></div><div><small>ONE TIMELINE</small><b>∞</b><span>Across the care journey</span></div><div><small>ONE PATIENT</small><b>01</b><span>Connected context</span></div></div><div class="history-demo"><div class="demo-head"><span>THE PATIENT THREAD</span><span>ILLUSTRATIVE VIEW</span></div><div class="demo-event"><div class="demo-date">06 DEC<br><small>2026</small></div><i></i><div><b>Follow-up consultation</b><p>Clinical note added to the patient history.</p></div><span class="event-type">NOTE</span></div><div class="demo-event"><div class="demo-date">29 NOV<br><small>2026</small></div><i></i><div><b>Laboratory report</b><p>New report attached to the clinical record.</p></div><span class="event-type">LAB</span></div><div class="demo-event"><div class="demo-date">14 NOV<br><small>2026</small></div><i></i><div><b>Prescription updated</b><p>Medication information recorded for continuity.</p></div><span class="event-type">RX</span></div><div class="demo-event"><div class="demo-date">02 NOV<br><small>2026</small></div><i></i><div><b>Initial consultation</b><p>First entry in this illustrative patient thread.</p></div><span class="event-type">VISIT</span></div></div></div>
+  <div class="history-bottom section-wrap"><div><span class="section-index">THE VALUE OF A THREAD</span><h2>What was said,<br><em>and when it counted.</em></h2></div><p>Dates create sequence. Notes add meaning. Measurements reveal change. A connected timeline makes it easier to revisit the details without losing where they belong.</p></div>
+</section>
+<section class="view" id="view-board" data-page="board">
+  <div class="page-hero section-wrap"><div class="eyebrow"><span class="eyebrow-line"></span> A CLEARER WORKING VIEW <span class="eyebrow-index">04 / 04</span></div><h1>The board, <em>at its own pace.</em></h1><p class="page-lede">A focused space to review the information that has arrived, understand what is recorded, and see what still needs attention.</p></div>
+  <div class="board-preview section-wrap"><div class="board-heading"><div><span class="section-index">CLINICAL WORKSPACE / SAMPLE</span><h2>One view.<br><em>Many connected details.</em></h2></div><button class="primary-btn" data-view="workspace">Open patient workspace ↗</button></div><div class="board-columns"><div class="board-card"><span>01 / PATIENTS</span><b>Patient context</b><p>Start with a person, not a document.</p><div class="board-card-foot">PROFILE <i>↗</i></div></div><div class="board-card"><span>02 / RECORDS</span><b>Clinical library</b><p>Keep the information organised and findable.</p><div class="board-card-foot">RECORDS <i>↗</i></div></div><div class="board-card"><span>03 / HISTORY</span><b>Longitudinal view</b><p>See events in their clinical sequence.</p><div class="board-card-foot">TIMELINE <i>↗</i></div></div></div></div>
+</section>
+<section class="view" id="view-workspace" data-page="workspace">
+  <div class="workspace-head section-wrap"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE DEMO WORKSPACE <span class="eyebrow-index">LIVE DATA</span></div><h1>Patient <em>workspace.</em></h1><p class="page-lede">Add and organise records and observations. Data is stored by this demo application on its server.</p></div><div class="workspace-actions"><button class="outline-btn" id="exportBtn">Export data ↓</button><button class="primary-btn" id="openRecord">＋ Add record</button></div></div>
+  <div class="workspace-grid section-wrap">
+    <aside class="patient-card"><div class="patient-card-top"><span>ACTIVE PROFILE</span><span class="profile-indicator"><i></i> DEMO</span></div><div class="large-avatar">HT</div><h2>HealthTwin <em>workspace</em></h2><p>Personal clinical record space</p><div class="patient-card-rule"></div><div class="profile-meta"><span>PROFILE TYPE</span><b>Personal</b></div><div class="profile-meta"><span>DATA STATUS</span><b>Local app storage</b></div><div class="privacy-note">ⓘ This prototype is not a certified medical record system. Do not enter sensitive patient information.</div></aside>
+    <div class="workspace-main">
+      <div class="workspace-metrics"><article><small>HEALTH RECORDS</small><b id="recordCount">0</b><span>Reports, notes & prescriptions</span></article><article><small>OBSERVATIONS</small><b id="vitalCount">0</b><span>Measurements recorded</span></article><article><small>LATEST ACTIVITY</small><b id="latestUpdate">—</b><span>Most recent entry</span></article></div>
+      <div class="workspace-panels"><article class="data-panel"><div class="data-panel-head"><div><span>THE HEALTH LIBRARY</span><h3>Clinical records</h3></div><button class="small-action" id="openRecord2">＋ Add</button></div><div class="data-list" id="recordList">No records yet.</div></article><article class="data-panel"><div class="data-panel-head"><div><span>OBSERVATIONS</span><h3>Vitals & measurements</h3></div><button class="small-action" id="openVital">＋ Log</button></div><div class="data-list" id="vitalList">No measurements yet.</div></article></div>
+      <article class="data-panel timeline-panel"><div class="data-panel-head"><div><span>THE BIGGER PICTURE</span><h3>Patient timeline</h3></div><span class="panel-count" id="entryCount">0 ENTRIES</span></div><div class="timeline-list" id="timelineList">Your clinical thread will appear here as you add entries.</div></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>dharth <em>healthtwin</em></span></a><span>CLINICAL CONTEXT, CONNECTED.</span><span>DEMO APPLICATION · NOT A MEDICAL DEVICE</span></footer>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> UPDATE THE PATIENT THREAD</div><h2 id="modalTitle">Add a clinical record</h2></div><button class="modal-close" id="closeModal" aria-label="Close">×</button></div>
+<form id="recordForm" class="modal-form"><label>Record title<input name="title" placeholder="e.g. Blood test report" required></label><div class="form-two"><label>Record type<select name="type"><option>Lab report</option><option>Prescription</option><option>Consultation</option><option>Imaging</option><option>Discharge summary</option><option>Other</option></select></label><label>Date<input name="date" type="date" required></label></div><label>Doctor / facility<input name="doctor" placeholder="Optional"></label><label>Notes<textarea name="notes" rows="3" placeholder="Short description or important details"></textarea></label><div class="modal-actions"><button type="button" class="outline-btn" id="cancelRecord">Cancel</button><button class="primary-btn">Save record</button></div></form>
+<form id="vitalForm" class="modal-form" hidden><label>Measurement<select name="type"><option>Blood pressure</option><option>Heart rate</option><option>Temperature</option><option>Weight</option><option>SpO2</option></select></label><div class="form-two"><label>Value<input name="value" type="number" step="any" placeholder="e.g. 72" required></label><label>Unit<input name="unit" id="unit" value="bpm" required></label></div><label>Date<input name="date" type="date" required></label><div class="modal-actions"><button type="button" class="outline-btn" id="cancelVital">Cancel</button><button class="primary-btn">Save observation</button></div></form>
+</section></div><div id="toast" role="status" aria-live="polite"></div>
 <script src="/app.js"></script>
 </body></html>
