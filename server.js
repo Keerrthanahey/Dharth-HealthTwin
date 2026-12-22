@@ -22,7 +22,7 @@ const send = (res, status, body, type='application/json; charset=utf-8') => {
   res.end(type.startsWith('application/json') ? JSON.stringify(body) : body);
 };
 const readBody = req => new Promise((resolve,reject)=>{ let raw=''; req.on('data', chunk=>{ raw+=chunk; if(raw.length>1_000_000) req.destroy(); }); req.on('end',()=>{ try { resolve(raw ? JSON.parse(raw) : {}); } catch(e) { reject(e); } }); req.on('error',reject); });
-const audit = (data, action, kind, item, actor='local-user', details={}) => data.audit.unshift({ id:crypto.randomUUID(), action, kind, itemId:item.id, version:item.version, actor, details, at:new Date().toISOString() });
+const audit = (data, action, kind, item, actor='local-user', details={}) => { data.audit.unshift({ id:crypto.randomUUID(), action, kind, itemId:item.id, version:item.version, actor, details, at:new Date().toISOString() }); data.audit=data.audit.slice(0,5000); };
 const safeRecord = body => ({ title:String(body.title||'').trim().slice(0,120), type:String(body.type||'Other').slice(0,40), date:body.date || new Date().toISOString().slice(0,10), doctor:String(body.doctor||'').slice(0,100), notes:String(body.notes||'').slice(0,2000) });
 const safeVital = body => ({ type:String(body.type||''), value:Number(body.value), unit:String(body.unit||'').slice(0,20), date:body.date || new Date().toISOString().slice(0,10) });
 const allowedVitals=['Blood pressure','Heart rate','Temperature','Weight','SpO2'];
@@ -98,9 +98,11 @@ const server = http.createServer(async (req,res) => {
       return send(res,404,{error:'API route not found'});
     }
     if(req.method!=='GET') return send(res,405,'Method not allowed','text/plain; charset=utf-8');
-    const requested=url.pathname==='/'?'public/index.html':url.pathname.replace(/^\/+/,'');
-    const file=path.resolve(ROOT,requested);
-    if(!file.startsWith(ROOT+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()) return send(res,404,'Not found','text/plain; charset=utf-8');
+    const requested=url.pathname==='/'?'index.html':url.pathname.replace(/^\\/+/, '');
+    const relative=requested.startsWith('public/')?requested.slice(7):requested;
+    const publicRoot=path.resolve(ROOT,'public');
+    const file=path.resolve(publicRoot,relative);
+    if(!file.startsWith(publicRoot+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()) return send(res,404,'Not found','text/plain; charset=utf-8');
     const ext=path.extname(file),types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml'};
     send(res,200,fs.readFileSync(file),types[ext]||'application/octet-stream');
   } catch(err) { console.error(err); send(res,500,{error:'Internal server error'}); }
