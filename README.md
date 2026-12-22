@@ -130,7 +130,7 @@ Do not deploy this prototype for real patient data. Before doing so, implement a
 - [ ] Add secure document ingestion, OCR and clinical NLP.
 - [ ] Evaluate local language models for privacy-sensitive workflows.
 - [ ] Add authentication, role-based access control and audit trails.
-- [ ] Implement encrypted offline-first storage and safe synchronisation.
+- [x] Add browser IndexedDB queue and offline app-shell caching (prototype only).\n- [x] Add version-checked queued sync and conflict review in the demo UI.\n- [x] Record server-side create/update/delete activity in a prototype audit list.\n- [ ] Replace prototype JSON storage with transactional PostgreSQL and durable audit controls.\n- [ ] Add authenticated clinician identity, patient-level authorisation and encrypted offline storage.
 - [ ] Evaluate Ionic / Capacitor for mobile packaging.
 
 ## Disclaimer
@@ -138,3 +138,12 @@ Do not deploy this prototype for real patient data. Before doing so, implement a
 Dharth HealthTwin is a software development prototype for educational and demonstration purposes. It is not a medical device and must not be used to diagnose, treat or monitor a medical condition. Always rely on qualified healthcare professionals for medical decisions.
 
 No open-source license is currently specified in this repository.
+
+
+## Offline editing and conflict review (prototype)
+
+The workspace now caches its application shell with a service worker and stores pending changes in browser IndexedDB. New records, edits and deletes can be queued while disconnected. When connectivity returns, the client submits queued changes to `POST /api/sync`.
+
+Each server-side update checks the version the editor originally read. A stale version is returned as a conflict rather than overwritten. The workspace shows unresolved conflicts and lets the user keep the current server version or review and submit the local values against the latest server version. Server create/update/delete operations are listed in the activity history.
+
+**Important:** this is a single-workspace demonstration, not a safe multi-clinician clinical system. The JSON-file backend has no authentication, identity verification, patient isolation, transactional database locking or tamper-resistant audit log. The local browser queue is not encrypted. Do not use real patient information or rely on this for clinical care. A production deployment needs authenticated users, patient-scoped authorisation, database transactions/optimistic concurrency, encryption, durable audit events and security review.
