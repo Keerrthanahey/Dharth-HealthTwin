@@ -65,9 +65,12 @@ The port can be changed with the `PORT` environment variable.
 | --- | --- | --- |
 | GET | `/api/data` | Read all records and observations |
 | POST | `/api/records` | Add a clinical record |
-| DELETE | `/api/records/:id` | Delete a clinical record |
+| PUT | `/api/records/:id` | Update a record when `baseVersion` matches the current version |
+| DELETE | `/api/records/:id` | Delete a record when `baseVersion` matches the current version |
 | POST | `/api/vitals` | Add a vital observation |
-| DELETE | `/api/vitals/:id` | Delete a vital observation |
+| PUT | `/api/vitals/:id` | Update an observation when `baseVersion` matches the current version |
+| DELETE | `/api/vitals/:id` | Delete an observation when `baseVersion` matches the current version |
+| POST | `/api/sync` | Process queued offline changes and return per-change sync/conflict results |
 | POST | `/api/import` | Replace stored data with a backup payload |
 
 ### Record payload
@@ -108,7 +111,7 @@ Dharth-HealthTwin/
 └── README.md
 ```
 
-## Important security limitations
+## Offline sync and conflict handling (prototype)\n\nThe browser caches the app shell and stores pending create, update and delete operations in IndexedDB. Pending changes remain visible in the workspace while offline and are replayed when connectivity returns. Each update or delete carries the version originally read by the editor. The server rejects stale writes with HTTP 409 and returns the current server entry; the client stores the local and server versions for review. A clinician can keep the server version or review local values and retry. Delete conflicts have a separate retry flow. The activity list records create, update, delete and import events, with a bounded recent-event history.\n\nThe version check is an application-level optimistic concurrency check. The JSON-file backend is still a single-process demo store; it is not a transactional multi-user database and must not be treated as safe concurrency control for clinical workloads.\n\n## Important security limitations
 
 The current prototype stores data in a JSON file on the server. It does not have:
 - Authentication, authorisation or patient/account isolation.
