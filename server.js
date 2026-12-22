@@ -30,17 +30,17 @@ const server = http.createServer(async (req,res) => {
   const url = new URL(req.url, \`http://\${req.headers.host || 'localhost'}\`);
   try {
     if (url.pathname.startsWith('/api/')) {
-      const data = readData();
+      let data = readData();
       if (req.method === 'GET' && url.pathname === '/api/data') return send(res,200,data);
       if (req.method === 'GET' && url.pathname === '/api/sync/status') return send(res,200,{serverTime:new Date().toISOString(),recordCount:data.records.length,vitalCount:data.vitals.length});
       if (req.method === 'POST' && url.pathname === '/api/records') {
-        const body=await readBody(req), fields=safeRecord(body);
+        const body=await readBody(req); data=readData(); const fields=safeRecord(body);
         if(!fields.title) return send(res,400,{error:'Record title is required'});
         const item={id:crypto.randomUUID(),...fields,version:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
         data.records.unshift(item); audit(data,'created','record',item); writeData(data); return send(res,201,item);
       }
       if (req.method === 'POST' && url.pathname === '/api/vitals') {
-        const body=await readBody(req), fields=safeVital(body);
+        const body=await readBody(req); data=readData(); const fields=safeVital(body);
         if(!allowedVitals.includes(fields.type)||body.value===''||!Number.isFinite(fields.value)) return send(res,400,{error:'Choose a valid vital and numeric value'});
         const item={id:crypto.randomUUID(),...fields,version:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
         data.vitals.unshift(item); audit(data,'created','vital',item); writeData(data); return send(res,201,item);
@@ -51,22 +51,22 @@ const server = http.createServer(async (req,res) => {
         const id=decodeURIComponent(match[2]), index=collection.findIndex(x=>x.id===id), current=collection[index];
         if(!current) return send(res,404,{error:'Entry not found'});
         if(req.method==='PUT') {
-          const body=await readBody(req), baseVersion=Number(body.baseVersion);
-          if(baseVersion!==current.version) return send(res,409,{error:'This entry changed on the server.',conflict:true,current});
+          const body=await readBody(req); data=readData(); const latestCollection=kind==='record'?data.records:data.vitals; const latestIndex=latestCollection.findIndex(x=>x.id===id); const latest=latestCollection[latestIndex]; if(!latest) return send(res,404,{error:'Entry not found'}); const baseVersion=Number(body.baseVersion);
+          if(baseVersion!==latest.version) return send(res,409,{error:'This entry changed on the server.',conflict:true,current:latest});
           const fields=kind==='record'?safeRecord(body):safeVital(body);
           if(kind==='record'&&!fields.title) return send(res,400,{error:'Record title is required'});
           if(kind==='vital'&&(!allowedVitals.includes(fields.type)||!Number.isFinite(fields.value))) return send(res,400,{error:'Choose a valid vital and numeric value'});
-          const updated={...current,...fields,version:current.version+1,updatedAt:new Date().toISOString()};
-          collection[index]=updated; audit(data,'updated',kind,updated,body.actor||'local-user',{fromVersion:current.version}); writeData(data); return send(res,200,updated);
+          const updated={...latest,...fields,version:latest.version+1,updatedAt:new Date().toISOString()};
+          latestCollection[latestIndex]=updated; audit(data,'updated',kind,updated,body.actor||'local-user',{fromVersion:latest.version}); writeData(data); return send(res,200,updated);
         }
         if(req.method==='DELETE') {
-          const body=await readBody(req), baseVersion=Number(body.baseVersion);
-          if(baseVersion!==current.version) return send(res,409,{error:'This entry changed on the server.',conflict:true,current});
-          collection.splice(index,1); audit(data,'deleted',kind,current,body.actor||'local-user'); writeData(data); return send(res,200,{ok:true,deleted:current});
+          const body=await readBody(req); data=readData(); const latestCollection=kind==='record'?data.records:data.vitals; const latestIndex=latestCollection.findIndex(x=>x.id===id); const latest=latestCollection[latestIndex]; if(!latest) return send(res,404,{error:'Entry not found'}); const baseVersion=Number(body.baseVersion);
+          if(baseVersion!==latest.version) return send(res,409,{error:'This entry changed on the server.',conflict:true,current:latest});
+          latestCollection.splice(latestIndex,1); audit(data,'deleted',kind,latest,body.actor||'local-user'); writeData(data); return send(res,200,{ok:true,deleted:latest});
         }
       }
       if(req.method==='POST'&&url.pathname==='/api/sync') {
-        const body=await readBody(req);
+        const body=await readBody(req); data=readData();
         if(!Array.isArray(body.changes)) return send(res,400,{error:'changes must be an array'});
         const results=[];
         for(const change of body.changes) {
@@ -92,7 +92,7 @@ const server = http.createServer(async (req,res) => {
         writeData(data); return send(res,200,{results});
       }
       if(req.method==='POST'&&url.pathname==='/api/import') {
-        const body=await readBody(req); if(!body||!Array.isArray(body.records)||!Array.isArray(body.vitals)) return send(res,400,{error:'Invalid backup format'});
+        const body=await readBody(req); data=readData(); if(!body||!Array.isArray(body.records)||!Array.isArray(body.vitals)) return send(res,400,{error:'Invalid backup format'});
         data.records=body.records; data.vitals=body.vitals; audit(data,'imported','workspace',{id:'workspace',version:1}); writeData(data); return send(res,200,{ok:true});
       }
       return send(res,404,{error:'API route not found'});
